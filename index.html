@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestros recuerdos 💛</title>
+  <meta name="description" content="Un pequeño álbum de los recuerdos que quedaron de una historia bonita." />
+  <meta name="theme-color" content="#1f0a14" />
+
+  <!-- Ícono de la pestaña: una flor amarilla, sin archivos extra -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌼</text></svg>" />
+
+  <!-- Tipografías: Great Vibes (caligráfica), Cormorant Garamond (elegante) y Poppins (lectura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       FONDO: partículas doradas (canvas) + pétalos amarillos
+       ========================================================= -->
+  <canvas id="fondo" aria-hidden="true"></canvas>
+  <div id="petalos" aria-hidden="true"></div>
+
+  <!-- Botón flotante de música (opcional: agrega musica.mp3 a la carpeta) -->
+  <button id="boton-musica" class="boton-musica" aria-label="Reproducir música" title="Música">
+    <span class="icono-nota">♪</span>
+    <span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <audio id="musica" src="musica.mp3" loop preload="none"></audio>
+
+  <!-- Barra de progreso del álbum (no se puede tocar, solo indica) -->
+  <div id="progreso" class="progreso" aria-hidden="true"></div>
+
+  <main id="album">
+
+    <!-- =========================================================
+         1. PORTADA
+         ========================================================= -->
+    <section class="pantalla portada activa" data-nombre="portada">
+      <div class="portada-flor" aria-hidden="true">🌼</div>
+      <p class="portada-antetitulo">Un pequeño álbum de nosotros</p>
+      <blockquote class="portada-frase" id="portada-frase">
+        Porque el amor más bonito no es el que termina en una historia, sino el que deja huellas eternas
+        en el corazón y recuerdos imposibles de olvidar.
+      </blockquote>
+      <button class="boton-brillante boton-siguiente">Abrir el álbum ✨</button>
+      <small class="nota">Sube el volumen 🎶</small>
+    </section>
+
+    <!-- =========================================================
+         2. BIOGRAFÍA
+         ========================================================= -->
+    <section class="pantalla" data-nombre="biografia">
+      <div class="tarjeta biografia">
+        <p class="etiqueta">Desde 2023 · 3 años</p>
+        <h2 class="titulo-script">Lo que mi alma siente</h2>
+
+        <p>
+          Te he amado desde el 2023, y en estos tres años nada de ese amor ha cambiado.
+        </p>
+        <p>
+          No te amaré solamente con el corazón, ni con el cerebro: te amaré con el alma.
+          Porque la mente puede olvidar y el corazón algún día dejará de latir, pero hay
+          sentimientos que se quedan escritos en lo más profundo de nuestro ser.
+        </p>
+        <p>
+          Y si existe algo que ni el tiempo puede borrar, ni la eternidad puede cambiar,
+          es lo que mi alma siente por ti…
+        </p>
+
+        <p class="frase-destacada">Te amo con el alma, porque el alma nunca muere.</p>
+      </div>
+      <button class="boton-brillante boton-siguiente">Siguiente</button>
+    </section>
+
+    <!-- =========================================================
+         3. FOTO 1 – El abrazo
+         ========================================================= -->
+    <section class="pantalla recuerdo" data-nombre="foto1">
+      <p class="etiqueta">Recuerdo 1 de 5</p>
+      <figure class="polaroid" style="--giro:-2.5deg">
+        <img src="foto1.jpg" alt="Nuestro abrazo" />
+      </figure>
+      <div class="texto-recuerdo">
+        <p class="texto-principal">
+          Aquí comenzó una de las historias más bonitas de mi vida. Nunca me arrepentiré de haberte amado,
+          porque contigo conocí una felicidad que jamás había sentido.
+        </p>
+        <p class="texto-secundario">
+          Este abrazo era mi lugar favorito en el mundo. Si fuera por mí, lo intentaría una y mil veces contigo,
+          porque prefiero mil reencuentros contigo que uno solo con alguien que no seas tú.
+        </p>
+      </div>
+      <button class="boton-brillante boton-siguiente">Siguiente</button>
+    </section>
+
+    <!-- =========================================================
+         4. FOTO 2 – Sus ojitos
+         ========================================================= -->
+    <section class="pantalla recuerdo" data-nombre="foto2">
+      <p class="etiqueta">Recuerdo 2 de 5</p>
+      <figure class="polaroid horizontal" style="--giro:2deg">
+        <img src="foto2.jpg" alt="Tus ojitos" />
+      </figure>
+      <div class="texto-recuerdo">
+        <p class="texto-principal">
+          Estos ojitos fueron mi lugar favorito. En ellos vi amor, tranquilidad, sueños y un futuro que quería
+          construir contigo. Hoy solo me queda agradecer por haber tenido la suerte de perderme alguna vez
+          en esa mirada tan bonita.
+        </p>
+        <p class="texto-firma">Te amo, mi Ricitos de Oro.</p>
+      </div>
+      <button class="boton-brillante boton-siguiente">Siguiente</button>
+    </section>
+
+    <!-- =========================================================
+         5. FOTO 3 – El ramo
+         ========================================================= -->
+    <section class="pantalla recuerdo" data-nombre="foto3">
+      <p class="etiqueta">Recuerdo 3 de 5</p>
+      <figure class="polaroid" style="--giro:-1.5deg">
+        <img src="foto3.jpg" alt="El ramo de flores amarillas" />
+      </figure>
+      <div class="texto-recuerdo">
+        <p class="texto-principal">
+          Nunca había hecho un ramo para nadie. Y el primero de mi vida fue para ti. Mi mamá me ayudó a hacerlo
+          porque quería que todo saliera perfecto para la mujer que amaba.
+        </p>
+        <p class="texto-secundario">
+          Tal vez para muchos eran solo flores amarillas, pero para mí eran tiempo, ilusión, dedicación
+          y todo el amor que sentía por ti.
+        </p>
+      </div>
+      <button class="boton-brillante boton-siguiente">Siguiente</button>
+    </section>
+
+    <!-- =========================================================
+         6. VIDEO 1
+         ========================================================= -->
+    <section class="pantalla recuerdo" data-nombre="video1">
+      <p class="etiqueta">Recuerdo 4 de 5</p>
+      <div class="marco-video">
+        <!-- Videos sin sonido (solo suena la canción); se repiten solos -->
+        <video src="video1.mp4" muted playsinline loop preload="auto"></video>
+      </div>
+      <div class="texto-recuerdo">
+        <p class="texto-principal">
+          Lo que daría por volver a este instante, aunque fuera solo unos segundos más.
+        </p>
+      </div>
+      <button class="boton-brillante boton-siguiente">Siguiente</button>
+    </section>
+
+    <!-- =========================================================
+         7. VIDEO 2
+         ========================================================= -->
+    <section class="pantalla recuerdo" data-nombre="video2">
+      <p class="etiqueta">Recuerdo 5 de 5</p>
+      <div class="marco-video">
+        <video src="video2.mp4" muted playsinline loop preload="auto"></video>
+      </div>
+      <div class="texto-recuerdo">
+        <p class="texto-principal">
+          Mientras sostenía este ramo, imaginaba tu sonrisa al recibirlo. Nunca pensé que un día tendría
+          que guardar ese mismo amor en forma de recuerdo.
+        </p>
+      </div>
+      <button class="boton-brillante boton-siguiente">Siguiente</button>
+    </section>
+
+    <!-- =========================================================
+         8. CARTA FINAL
+         ========================================================= -->
+    <section class="pantalla final" data-nombre="carta">
+      <article class="carta">
+        <div class="sello" aria-hidden="true">🌼</div>
+
+        <p class="carta-saludo">Mi Ricitos de Oro:</p>
+
+        <p>A veces me pregunto cómo explicarle al mundo todo lo que siento por ti, y la verdad es que no puedo. Porque hay sentimientos tan grandes que no caben en palabras.</p>
+
+        <p>Todavía te amo. Y, aunque muchos pensarían que eso debería hacerme sentir triste, una parte de mí también se siente feliz. Feliz porque tuve la oportunidad de conocerte, de compartir momentos contigo y de aprender cosas que jamás habría aprendido con nadie más.</p>
+
+        <p>Todavía recuerdo pequeños detalles de ti que quizás para otros no significan nada, pero para mí lo son todo. Recuerdo las cosas que te gustan, tu color favorito y hasta la fecha de tu cumpleaños, el 10 de marzo. Son detalles que se quedaron grabados en mi memoria porque siempre me importaste más de lo que imaginas.</p>
+
+        <p>Todavía guardo recuerdos de tus ojitos bonitos, de tu sonrisa, de nuestros abrazos, de nuestros besos y de todas esas veces en las que sentí que el mundo era un lugar mejor simplemente porque estabas en él.</p>
+
+        <p>También recuerdo aquel ramo de flores amarillas. El primero que hice en toda mi vida. Mi mamá me ayudó a prepararlo porque quería que todo saliera perfecto para ti. Quizás eran solo flores, pero dentro de ellas iba todo el amor que mi corazón sentía.</p>
+
+        <p>Y aunque hoy nuestras vidas sean diferentes, quiero que sepas algo: sigo amándote. Te amo con la misma sinceridad con la que te amé desde el principio.</p>
+
+        <p>No sé qué pasará mañana, ni qué me tiene preparado el destino. Lo único que sé es que siempre agradeceré haber coincidido contigo en este mundo.</p>
+
+        <p>Si algún día escuchas una canción y te acuerdas de mí, si algún día ves flores amarillas y recuerdas nuestra historia, quiero que sepas que hubo alguien que te amó de una forma tan sincera que todavía sonríe al recordar tu existencia.</p>
+
+        <p class="carta-destacada">Te amo tres millones, mi Ricitos de Oro.</p>
+
+        <p>Y si algún día me convierto en el segundo loco del muelle de San Blas, será porque hubo una mujer tan especial que dejó en mi corazón recuerdos imposibles de borrar. Porque hay amores que terminan, pero jamás dejan de ser importantes.</p>
+
+        <p>Gracias por cada momento, por cada abrazo, por cada sonrisa y por cada recuerdo que vivirán para siempre dentro de mí.</p>
+
+        <p class="carta-firma">
+          Con amor, hoy, mañana y siempre.<br />
+          <span class="fecha-firma">22/03 💝</span>
+        </p>
+      </article>
+
+      <button class="boton-brillante boton-siguiente">Siguiente</button>
+    </section>
+
+    <!-- =========================================================
+         9. LO QUE HICE POR AMOR (última página)
+         ========================================================= -->
+    <section class="pantalla final" data-nombre="por-amor">
+      <article class="tarjeta por-amor">
+        <p class="etiqueta">Para siempre</p>
+        <h2 class="titulo-script">Lo que hice por amor</h2>
+
+        <p class="entrada">Si algún día me preguntan qué hice por amor, probablemente hablaré de ti.</p>
+
+        <p>Hablaré de cómo aprendí a bailar, algo que jamás había hecho por nadie. Porque aunque no era bueno, quería compartir contigo cada momento, cada canción y cada sonrisa. No aprendí a bailar por obligación, aprendí a bailar por amor.</p>
+
+        <p>Hablaré de aquel día en el que me lastimé el tobillo. Recuerdo que al día siguiente teníamos nuestra salida a Chimbí y, aunque me dolía caminar, mi ilusión por verte era mucho más grande que cualquier dolor. Quizás no fue la decisión más inteligente, pero en ese momento mi corazón pesaba más que mi propio bienestar. Porque donde estabas tú, quería estar yo.</p>
+
+        <p>Hablaré también del día en que te lastimaste tu pie jugando baloncesto. Yo estaba en otra cancha y cuando me dijeron que te habías hecho daño ni siquiera tuve que pensarlo. Salí inmediatamente a buscarte. No porque alguien me lo pidiera, sino porque para mí tu seguridad y tu bienestar siempre fueron importantes. Verte bien era suficiente para que yo estuviera tranquilo.</p>
+
+        <p>Hablaré de cuando fuimos al Espinal en los intercolegiados y te acompañé a comprar ese helado con frutitas que elegiste. Todavía recuerdo ese momento porque te veías hermosa, mi niña pequeña. Son esos recuerdos sencillos los que terminan quedándose para siempre en el corazón.</p>
+
+        <p>Hablaré de una de las decisiones más importantes que tomé contigo: presentarte a mis padres. Lo hice porque eras especial para mí. Porque veía algo diferente en ti. Porque jamás había sentido la necesidad de hacerlo con nadie más y contigo me nació naturalmente.</p>
+
+        <p>Hablaré de los detalles que te hice con tanto amor. Del ramo de flores amarillas infinitas. Del ramo tejido con el pandita. De cada cosa que imaginaba y preparaba pensando en tu sonrisa. Porque nunca fueron simples regalos. Eran pequeños pedazos de mi corazón envueltos para ti.</p>
+
+        <p>Y cómo olvidar aquella carta que te escribí. Yo ni siquiera sabía hacer cartas. Me daba vergüenza, me equivocaba y seguramente no era perfecta. Pero la hice porque eras tú. Porque contigo siempre encontraba el valor para intentar cosas nuevas.</p>
+
+        <p class="destacado">Lo más bonito de nuestra historia es que contigo nunca tuve que fingir ser alguien más. Contigo fui yo. El verdadero yo.</p>
+
+        <p>Mi niño interior, ese que alguna vez soñó con ser amado de verdad, se sintió especial a tu lado. Se sintió escuchado, valorado y querido. Y aunque el tiempo pase, siempre te agradeceré por haber despertado esa parte de mí que creía olvidada.</p>
+
+        <p>Tal vez nuestra historia no terminó como yo quería. Tal vez hoy solo queden recuerdos. Pero nadie podrá quitarme todo lo que viví contigo.</p>
+
+        <p class="destacado">Porque gracias a ti aprendí que amar también es atreverse.</p>
+
+        <p class="cierre">Y si algún día vuelvo a mirar atrás, no recordaré solamente a la mujer que amé. Recordaré a la persona que me enseñó a bailar, a escribir cartas, a hacer ramos, a creer más en mí y a descubrir que mi corazón era capaz de amar mucho más de lo que imaginaba.</p>
+
+        <div class="flor-final" aria-hidden="true">🌼</div>
+      </article>
+
+      <button class="boton-brillante boton-pequeno" id="ver-de-nuevo">Ver el álbum de nuevo 🌼</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
